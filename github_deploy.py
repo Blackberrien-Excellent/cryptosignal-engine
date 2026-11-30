@@ -2,6 +2,7 @@
 Shared GitHub Pages auto-deploy utility for all CryptoSignal247 screeners.
 Usage: import and call deploy_to_github(html_path, remote_filename)
 """
+import os
 import base64
 import requests
 
