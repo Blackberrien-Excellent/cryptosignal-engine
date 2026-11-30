@@ -142,7 +142,17 @@ def main():
     last_orb_hour_pkt = -1
     last_executed_slot = -1
 
+    max_runtime_hours = float(os.environ.get("MAX_RUNTIME_HOURS", 0))
+    start_time = time.time()
+    if max_runtime_hours > 0:
+        print(f"[*] Cloud Runner Cycle Cap: {max_runtime_hours:.1f} hours max runtime per job.")
+
     while True:
+        # Check max runtime for cloud rolling cycles
+        if max_runtime_hours > 0 and (time.time() - start_time) >= (max_runtime_hours * 3600):
+            print(f"\n[🔄 CYCLE COMPLETE] Reached {max_runtime_hours}h limit. Gracefully handing over to next runner...")
+            break
+
         now_utc = get_utc_now()
         now_pkt = get_pkt_now()
         cur_minute = now_pkt.minute
