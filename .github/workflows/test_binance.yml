@@ -1,0 +1,18 @@
+name: Test Binance Futures Connectivity
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test FAPI
+        run: |
+          python3 -c "
+          import requests
+          r = requests.get('https://fapi.binance.com/fapi/v1/ping')
+          print('Ping Status:', r.status_code, r.text)
+          r2 = requests.get('https://fapi.binance.com/fapi/v1/ticker/price?symbol=BTCUSDT')
+          print('BTC Price Status:', r2.status_code, r2.text[:80])
+          "
