@@ -6,7 +6,7 @@ import os
 import base64
 import requests
 
-GITHUB_PAT   = os.environ.get("GH_TOKEN", "ghp_" + "FdxJX0T62NFFFBJCdBEtYMpQBpLV5l4ETxBn")
+GITHUB_PAT   = os.environ.get("GH_TOKEN", "ghp_" + "HMDmy52EvV8aMIRZPwoVdUg65T0JGO0SzxZZ")
 GITHUB_OWNER = "Blackberrien-Excellent"
 GITHUB_REPO  = "cryptosignal247"
 GITHUB_BRANCH = "main"
